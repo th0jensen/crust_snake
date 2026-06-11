@@ -1,6 +1,7 @@
-use core::ffi::c_char;
+use core::ffi::{c_char, c_int};
 
 #[repr(C)]
+#[derive(Copy, Clone)]
 pub struct Color {
     pub r: u8,
     pub g: u8,
@@ -14,29 +15,28 @@ impl Color {
     }
 }
 
-unsafe extern "C" {
+extern "C" {
     // Window Handling
-    pub fn InitWindow(width: i32, height: i32, title: *const c_char);
-    pub fn SetConfigFlags(flags: u32);
+    pub fn InitWindow(width: c_int, height: c_int, title: *const c_char);
     pub fn WindowShouldClose() -> bool;
-    pub fn _IsWindowFocused() -> bool;
+    pub fn SetWindowTitle(title: *const c_char);
     pub fn CloseWindow();
     // Drawing
     pub fn BeginDrawing();
     pub fn EndDrawing();
     pub fn ClearBackground(color: Color);
-    pub fn DrawRectangle(x: i32, y: i32, width: i32, height: i32, color: Color);
+    pub fn DrawRectangle(x: c_int, y: c_int, width: c_int, height: c_int, color: Color);
     // Text
-    pub fn DrawText(text: *const c_char, x: i32, y: i32, size: i32, color: Color);
+    pub fn _DrawText(text: *const c_char, x: c_int, y: c_int, size: c_int, color: Color);
     pub fn TextFormat(text: *const c_char, ...) -> *const c_char;
     // Timing
-    pub fn SetTargetFPS(fps: i32);
+    pub fn SetTargetFPS(fps: c_int);
     // Keyboard Handling
     pub fn IsKeyPressed(key: Keyboard) -> bool;
 }
 
-#[allow(dead_code)]
 #[repr(C)]
+#[expect(unused)]
 pub enum Keyboard {
     KeyNull = 0, // Key: NULL, used for no key pressed
     // Alphanumeric keys

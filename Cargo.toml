@@ -1,18 +1,5 @@
 [package]
 name = "crust_raylib"
-version = "0.1.0"
-edition = "2024"
-
-[[bin]]
-name = "crust_raylib"
-path = "src/main.rs"
-test = false
-doctest = false
+edition = "2021"
 
 [dependencies]
-
-[profile.dev]
-panic = "abort"
-
-[profile.release]
-panic = "abort"

@@ -6,48 +6,45 @@ mod game;
 mod structs;
 use crate::{
     ffi::{
-        libc::printf,
+        libc::exit,
         raylib::{
             BeginDrawing, ClearBackground, CloseWindow, Color, EndDrawing, InitWindow,
-            SetConfigFlags, SetTargetFPS, WindowShouldClose,
+            SetTargetFPS, WindowShouldClose,
         },
     },
     game::{
-        game::{Game, update},
-        graphics::{Graphics, draw_game_elements},
+        game::{update, Game},
+        graphics::{draw_game_elements, Graphics},
         keyboard::keyboard_listener,
     },
 };
 
-#[unsafe(no_mangle)]
-unsafe extern "C" fn main() -> i32 {
-    unsafe {
-        printf(c"starting program...\n".as_ptr());
+#[no_mangle]
+unsafe extern "C" fn main() {
+    println!("starting program...");
 
-        SetConfigFlags(0x00000008);
-        InitWindow(800, 600, c"Crusty Snake".as_ptr());
-        SetTargetFPS(10);
-        let mut game = Game::new();
-        let mut gfx = Graphics::new();
-        while !WindowShouldClose() {
-            if keyboard_listener(&mut game) == true {
-                break;
-            }
-
-            if !(*game).game_over {
-                update(game);
-            }
-
-            BeginDrawing();
-            ClearBackground(Color::new(30, 30, 30, 255));
-            draw_game_elements(game, &mut gfx);
-            EndDrawing();
+    InitWindow(800, 600, c"Crusty Snake".as_ptr());
+    SetTargetFPS(10);
+    let mut game = Game::new();
+    let mut gfx = Graphics::new();
+    while !WindowShouldClose() {
+        if keyboard_listener(&mut game) == true {
+            break;
         }
-        printf(c"closing program...\n".as_ptr());
-        Game::destroy(game);
-        CloseWindow();
-        return 0;
+
+        if !(*game).game_over {
+            update(game);
+        }
+
+        BeginDrawing();
+        ClearBackground(Color::new(0x18, 0x18, 0x18, 255));
+        draw_game_elements(game, &mut gfx);
+        EndDrawing();
     }
+    println!("shutting down...");
+    Game::destroy(game);
+    CloseWindow();
+    exit(0)
 }
 
 use core::panic::PanicInfo;

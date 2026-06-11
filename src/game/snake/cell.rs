@@ -1,5 +1,6 @@
 use crate::structs::Vector2;
 
+#[derive(Copy, Clone)]
 pub struct Cell {
     pub vec: Vector2,
     pub cell_type: CellType,
@@ -12,19 +13,19 @@ impl Cell {
 }
 
 pub unsafe fn get_row(cell: *mut Cell) -> *mut i32 {
-    unsafe { &mut (*cell).vec.x }
+    &mut (*cell).vec.x
 }
 
 pub unsafe fn get_col(cell: *mut Cell) -> *mut i32 {
-    unsafe { &mut (*cell).vec.y }
+    &mut (*cell).vec.y
 }
 
 pub unsafe fn get_cell_type(cell: *const Cell) -> CellType {
-    unsafe { (*cell).cell_type }
+    (*cell).cell_type
 }
 
 pub unsafe fn set_cell_type(cell: *mut Cell, new: CellType) {
-    unsafe { (*cell).cell_type = new }
+    (*cell).cell_type = new
 }
 
 #[derive(Clone, Copy, PartialEq)]
